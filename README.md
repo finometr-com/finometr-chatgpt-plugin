@@ -24,7 +24,7 @@ starts with 30 days of Pro, no credit card required.
 
 ## What the Finometr tools cover
 
-- **94 tools**: 35 that need Read and 59 that need Write, plus three prompts
+- **104 tools**: 38 that need Read and 66 that need Write, plus three prompts
   (`daily_briefing`, `get_started`, `weekly_review`). The write tools work
   only when the user ticks Write at sign-in.
 - **Periods**: `search_transactions` and `set_category` take a period of up
@@ -63,6 +63,33 @@ starts with 30 days of Pro, no credit card required.
   already imported count as duplicates. A manual or planned transaction
   identical to a live one is not added twice unless the user confirms a
   second one.
+
+## What's new in 0.2.5
+
+- Files on transactions: `attach_file` saves a photo or PDF of a receipt or
+  an invoice (up to 5 a transaction, 10 MB each), `get_file` reads it again,
+  up to 5 MB; `remove_file` deletes it for good.
+- Count in spending: `set_counted` leaves a transaction, or every payment
+  to one payee, future ones included, out of the spending or income
+  figures, with a dry run to check the count and sum; balances and the forecast stay the same.
+  `list_not_counted_payees` lists those payees. The add and update tools
+  take `counted`.
+- Transfer hints: `list_transfer_hints`, `confirm_transfer_hint` and
+  `reject_transfer_hint` for pairs of transactions that may be one move
+  between the user's own accounts: the same amount out of one and into
+  another a few days apart.
+- `get_cross_unit_payments`: where one unit's payments were made from
+  another unit's accounts. These are facts of where money moved, not debts.
+- `send_support_message`: a message to the Finometr team, sent only after
+  the user's yes to its full text, up to 5 a day.
+- Answers say pending card payments, how current the bank data is and when
+  it updates next, what a bank account can spend, foreign-currency accounts
+  in the unit's currency, and savings, investments and loans as their own
+  sums, never as income or spending.
+- `import_statement` can create the manual account (`newAccount`), and its
+  dry run shows sample rows, totals, the period, near-duplicates and a
+  check of the opening balance against the closing one.
+- Category, project and details can be set on each imported or added row.
 
 ## What's new in 0.2.4
 
