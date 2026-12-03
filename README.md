@@ -68,19 +68,20 @@ starts with 30 days of Pro, no credit card required.
 
 - Files on transactions: `attach_file` saves a photo or PDF of a receipt or
   an invoice (up to 5 a transaction, 10 MB each), `get_file` reads it again,
-  `remove_file` deletes it for good.
+  up to 5 MB; `remove_file` deletes it for good.
 - Count in spending: `set_counted` leaves a transaction, or every payment
   to one payee, future ones included, out of the spending or income
-  figures, with a dry run first; balances and the forecast stay the same.
+  figures, with a dry run to check the count and sum; balances and the forecast stay the same.
   `list_not_counted_payees` lists those payees. The add and update tools
   take `counted`.
 - Transfer hints: `list_transfer_hints`, `confirm_transfer_hint` and
-  `reject_transfer_hint` for moves between the user's own accounts that
-  Finometr is not sure of (a card top-up with no IBAN).
+  `reject_transfer_hint` for pairs of transactions that may be one move
+  between the user's own accounts: the same amount out of one and into
+  another a few days apart.
 - `get_cross_unit_payments`: where one unit's payments were made from
-  another unit's accounts. Facts of where money moved, not debts.
+  another unit's accounts. These are facts of where money moved, not debts.
 - `send_support_message`: a message to the Finometr team, sent only after
-  the user's yes to its full text.
+  the user's yes to its full text, up to 5 a day.
 - Answers say pending card payments, how current the bank data is and when
   it updates next, what a bank account can spend, foreign-currency accounts
   in the unit's currency, and savings, investments and loans as their own
