@@ -19,12 +19,15 @@ starts with 30 days of Pro, no credit card required.
   import. They started as copies of the Claude plugin's skills
   (finometr-com/finometr-claude-plugin) without the Claude Code parts; a
   change to one is worth checking against the other. The two copies say the
-  same things; only the sign-in steps differ.
+  same things, apart from: the sign-in steps; plan names, the trial and
+  per-plan limits, which OpenAI's review takes for offers; field paths, which
+  the Claude directory takes for web addresses; and the list of words for the
+  user, which only this copy has.
 - `assets/`: the logo and composer icon.
 
 ## What the Finometr tools cover
 
-- **104 tools**: 38 that need Read and 66 that need Write, plus three prompts
+- **129 tools**: 46 that need Read and 83 that need Write, plus three prompts
   (`daily_briefing`, `get_started`, `weekly_review`). The write tools work
   only when the user ticks Write at sign-in.
 - **Periods**: `search_transactions` and `set_category` take a period of up
@@ -46,11 +49,13 @@ starts with 30 days of Pro, no credit card required.
   Category names and descriptions go to Finometr's AI provider.
 - **Removing and restoring**: removing is soft. Manual and planned
   transactions, manual accounts (with their rows, recurring payments and
-  plans), empty projects, recurring payments, time entries and shared copies
-  can be removed and brought back: `list_removed_transactions`,
-  `list_removed_accounts` and `list_removed_projects` list what can come
-  back, and a `restore_*` tool brings each back. Custom categories are
-  archived, not deleted. Bank transactions are never removed, and their
+  plans), empty projects, recurring payments, time entries, shared copies,
+  people and companies (with their debts) and single debts can be removed
+  and brought back: `list_removed_transactions`, `list_removed_accounts`,
+  `list_removed_projects` and `list_removed_parties` list what can come
+  back, and a `restore_*` tool brings each back. A file (`remove_file`) and a
+  payout source (`disconnect_income_source`) have no restore. Custom
+  categories are archived, not deleted. Bank transactions are never removed, and their
   amounts and texts stay as the bank reported them; their category, note,
   details, project and unit can change. Taking a person out of a unit has no
   restore: coming back takes a new invitation from the Finometr app.
@@ -63,6 +68,17 @@ starts with 30 days of Pro, no credit card required.
   already imported count as duplicates. A manual or planned transaction
   identical to a live one is not added twice unless the user confirms a
   second one.
+
+## What's new in 0.2.6
+
+- The skills now explain how to bring back people, companies and debts you
+  removed, and that a deleted file or a disconnected payout source cannot be
+  restored.
+- Spending by category now covers any period of up to 366 days.
+- The daily brief tells you how recent the bank data is and when it updates
+  next.
+- Statement import tells you about rows it held back as possible duplicates
+  and checks the opening balance against the closing one.
 
 ## What's new in 0.2.5
 
